@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark: #111111;
+  --color-ocean: #2B6CB0;
+  --color-accent: #4F9D69;
+  --color-light: #F7F7F7;
+  --color-sand: #F5F1EB;
+
+  --font-heading: var(--font-poppins), 'Poppins', sans-serif;
+  --font-body: var(--font-inter), 'Inter', sans-serif;
+
+  --radius-brand: 16px;
+  --radius-btn: 12px;
+}
+
+@keyframes pulse-glow {
+  0% { opacity: 0.5; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0.5; transform: scale(0.98); }
+}
+
+@layer utilities {
+  .animated-glow-wrapper {
+    position: relative;
+    z-index: 1;
+  }
+  .animated-glow-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #3b82f6;
+    filter: blur(25px);
+    animation: pulse-glow 4s ease-in-out infinite;
+    z-index: -1;
+    border-radius: inherit;
+  }
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    visibility: hidden;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, visibility;
+  }
+  .fade-in-section.is-visible {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111;
+}
